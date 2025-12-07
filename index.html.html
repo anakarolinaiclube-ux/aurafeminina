@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Feminina™ | Ative seu Magnetismo</title>
+    <meta name="description" content="Descubra seu arquétipo feminino e eleve sua energia.">
+
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configurações Personalizadas do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#050505', // Preto profundo
+                            dark: '#0f0f0f',  // Cinza quase preto
+                            gold: '#D4AF37',  // Dourado clássico
+                            goldLight: '#FEEC80', // Brilho dourado
+                            rose: '#DCA5A5',  // Nude rosado elegante
+                            nude: '#F5E6D3',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Poppins', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(135deg, #D4AF37 0%, #FEEC80 50%, #B4942E 100%)',
+                        'aura-glow': 'radial-gradient(circle, rgba(212,175,55,0.15) 0%, rgba(5,5,5,0) 70%)',
+                        'dark-gradient': 'linear-gradient(to bottom, #050505, #121212)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-1000px 0' },
+                            '100%': { backgroundPosition: '1000px 0' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos globais e utilitários */
+        body {
+            background-color: #050505;
+            color: #F5F5F5;
+            overflow-x: hidden;
+        }
+
+        /* Texto Dourado Metálico */
+        .text-gold-gradient {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Botão Principal com Brilho */
+        .btn-primary {
+            background: linear-gradient(90deg, #D4AF37, #FEEC80, #D4AF37);
+            background-size: 200% auto;
+            color: #050505;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-primary:hover {
+            background-position: right center;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+            transform: scale(1.02);
+        }
+
+        /* Efeito de Vidro (Glassmorphism Dark) */
+        .glass-dark {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Animação de Scroll (Fade In Up) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Scrollbar Personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="antialiased font-sans selection:bg-brand-gold selection:text-black">
+
+    <!-- Navbar Minimalista -->
+    <nav class="fixed w-full z-50 glass-dark border-b border-white/5 py-4 transition-all duration-300">
+        <div class="container mx-auto px-6 flex justify-center md:justify-between items-center">
+            <a href="#" class="text-xl font-serif tracking-[0.2em] font-bold text-white uppercase">
+                Aura <span class="text-brand-gold">Feminina™</span>
+            </a>
+            <a href="#oferta" class="hidden md:block text-xs uppercase tracking-widest text-brand-rose hover:text-white transition-colors">
+                Acessar Portal
+            </a>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <header class="relative min-h-screen flex flex-col items-center justify-center text-center px-4 overflow-hidden">
+        
+        <!-- Background Aura Effects -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-gold/10 rounded-full blur-[120px] animate-pulse-slow pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-brand-rose/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto space-y-8 reveal active">
+            
+            <span class="inline-block py-1 px-3 border border-brand-gold/30 rounded-full text-[10px] md:text-xs uppercase tracking-[0.3em] text-brand-gold mb-4 glass-dark">
+                MicroSaaS de Energia Feminina
+            </span>
+
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-medium leading-[1.1] text-white">
+                Ative Agora a Sua <br />
+                <span class="text-gold-gradient italic pr-2">Aura Feminina</span>
+            </h1>
+
+            <p class="font-sans text-brand-rose/80 text-lg md:text-xl font-light max-w-2xl mx-auto leading-relaxed">
+                Torne-se mais atraente, confiante e impossível de ignorar. Descubra seu arquétipo e receba um ritual personalizado para elevar sua energia em 24h.
+            </p>
+
+            <div class="pt-8">
+                <a href="#como-funciona" class="btn-primary py-4 px-10 rounded-full text-sm uppercase tracking-widest shadow-lg inline-flex items-center gap-2 group">
+                    Despertar minha energia feminina
+                    <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <p class="mt-4 text-xs text-gray-500 uppercase tracking-widest">
+                    <i class="fas fa-lock text-brand-gold mr-1"></i> Análise privada & segura
+                </p>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+            <i class="fas fa-chevron-down text-white text-xl"></i>
+        </div>
+    </header>
+
+    <!-- 2. POR QUE FUNCIONA (PILARES) -->
+    <section class="py-24 bg-brand-black relative z-10">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-3xl md:text-4xl text-white mb-4">O Segredo do <span class="text-brand-gold">Magnetismo</span></h2>
+                <div class="h-[1px] w-24 bg-gradient-to-r from-transparent via-brand-gold to-transparent mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Pilar 1 -->
+                <div class="glass-dark p-8 rounded-2xl border-t border-brand-gold/20 hover:border-brand-gold/50 transition-all duration-500 reveal group">
+                    <div class="w-12 h-12 bg-brand-gold/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-heart text-brand-gold text-xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-white mb-3">Psicologia Feminina</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">
+                        Entenda como sua mente processa a autoimagem e como pequenos ajustes de percepção alteram a forma como o mundo te vê.
+                    </p>
+                </div>
+
+                <!-- Pilar 2 -->
+                <div class="glass-dark p-8 rounded-2xl border-t border-brand-gold/20 hover:border-brand-gold/50 transition-all duration-500 reveal group" style="transition-delay: 100ms;">
+                    <div class="w-12 h-12 bg-brand-gold/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-fire text-brand-gold text-xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-white mb-3">Energia & Presença</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">
+                        "Sua energia fala antes de você". Aprenda a calibrar sua vibração para não repelir, mas sim atrair oportunidades e pessoas.
+                    </p>
+                </div>
+
+                <!-- Pilar 3 -->
+                <div class="glass-dark p-8 rounded-2xl border-t border-brand-gold/20 hover:border-brand-gold/50 transition-all duration-500 reveal group" style="transition-delay: 200ms;">
+                    <div class="w-12 h-12 bg-brand-gold/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-sparkles text-brand-gold text-xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-white mb-3">Ritual Personalizado</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">
+                        Não existe fórmula mágica igual para todas. Você receberá um plano de ação único baseado no seu arquétipo atual.
+                    </p>
+                </div>
+            </div>
+            
+            <p class="text-center mt-12 text-brand-rose italic font-serif text-lg reveal">
+                "Mulheres que brilham não competem — magnetizam."
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. QUOTE SECTION (Extra) -->
+    <section class="py-32 relative overflow-hidden flex items-center justify-center bg-brand-dark">
+        <!-- Background Texture -->
+        <div class="absolute inset-0 opacity-10" style="background-image: url('https://www.transparenttextures.com/patterns/stardust.png');"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center reveal">
+            <i class="fas fa-quote-left text-brand-gold/30 text-4xl mb-6 block"></i>
+            <h2 class="font-serif text-4xl md:text-6xl lg:text-7xl font-light leading-tight text-white drop-shadow-2xl">
+                Quando uma mulher <br/> ativa sua <span class="text-brand-gold italic">aura</span>,<br/> nada segura seu <span class="animate-pulse text-white">brilho.</span>
+            </h2>
+            <i class="fas fa-quote-right text-brand-gold/30 text-4xl mt-6 block"></i>
+        </div>
+    </section>
+
+    <!-- 4. COMO FUNCIONA -->
+    <section id="como-funciona" class="py-24 bg-black relative">
+        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-brand-dark to-black"></div>
+        
+        <div class="container mx-auto px-6 relative">
+            <div class="text-center mb-20 reveal">
+                <span class="text-brand-gold uppercase tracking-widest text-xs font-bold">O Processo</span>
+                <h2 class="font-serif text-3xl md:text-5xl text-white mt-3">3 Passos para o Despertar</h2>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-4 max-w-5xl mx-auto">
+                
+                <!-- Passo 1 -->
+                <div class="flex-1 text-center reveal group">
+                    <div class="relative w-24 h-24 mx-auto mb-6">
+                        <div class="absolute inset-0 bg-brand-gold/20 rounded-full blur-xl group-hover:bg-brand-gold/40 transition-all"></div>
+                        <div class="relative w-full h-full border border-brand-gold rounded-full flex items-center justify-center bg-black">
+                            <span class="font-serif text-3xl text-white">1</span>
+                        </div>
+                    </div>
+                    <h3 class="text-white text-lg font-serif mb-2">Responda 3 Perguntas</h3>
+                    <p class="text-gray-500 text-sm">Mapeamento rápido do seu estado energético atual.</p>
+                </div>
+
+                <!-- Divisor (Seta) -->
+                <div class="hidden md:block text-brand-gold/30 text-2xl reveal">
+                    <i class="fas fa-long-arrow-alt-right"></i>
+                </div>
+
+                <!-- Passo 2 -->
+                <div class="flex-1 text-center reveal group" style="transition-delay: 200ms;">
+                    <div class="relative w-24 h-24 mx-auto mb-6">
+                        <div class="absolute inset-0 bg-brand-gold/20 rounded-full blur-xl group-hover:bg-brand-gold/40 transition-all"></div>
+                        <div class="relative w-full h-full border border-brand-gold rounded-full flex items-center justify-center bg-black">
+                            <i class="fas fa-magic text-2xl text-white"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-white text-lg font-serif mb-2">Análise da IA</h3>
+                    <p class="text-gray-500 text-sm">Nossa inteligência identifica seu arquétipo dominante.</p>
+                </div>
+
+                 <!-- Divisor (Seta) -->
+                 <div class="hidden md:block text-brand-gold/30 text-2xl reveal">
+                    <i class="fas fa-long-arrow-alt-right"></i>
+                </div>
+
+                <!-- Passo 3 -->
+                <div class="flex-1 text-center reveal group" style="transition-delay: 400ms;">
+                    <div class="relative w-24 h-24 mx-auto mb-6">
+                        <div class="absolute inset-0 bg-brand-gold/20 rounded-full blur-xl group-hover:bg-brand-gold/40 transition-all"></div>
+                        <div class="relative w-full h-full border border-brand-gold rounded-full flex items-center justify-center bg-black">
+                            <i class="fas fa-gem text-2xl text-white"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-white text-lg font-serif mb-2">Ritual Único</h3>
+                    <p class="text-gray-500 text-sm">Receba seu relatório e ritual para aplicar em 24h.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. O QUE VOCÊ RECEBE (GRID) -->
+    <section class="py-24 bg-brand-dark border-y border-white/5">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-3xl md:text-4xl text-white">O que está incluso no seu <span class="text-brand-rose">Relatório</span></h2>
+                <p class="text-gray-400 mt-4 font-light">Um dossiê completo sobre a sua essência.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+                <!-- Item -->
+                <div class="flex items-center p-4 bg-white/5 rounded-lg border border-white/5 hover:border-brand-gold/30 transition-colors">
+                    <i class="fas fa-check-circle text-brand-gold text-xl mr-4"></i>
+                    <span class="text-gray-200 font-light">Seu Arquétipo Feminino Revelado</span>
+                </div>
+                <!-- Item -->
+                <div class="flex items-center p-4 bg-white/5 rounded-lg border border-white/5 hover:border-brand-gold/30 transition-colors">
+                    <i class="fas fa-check-circle text-brand-gold text-xl mr-4"></i>
+                    <span class="text-gray-200 font-light">Ritual de Magnetismo de 24h</span>
+                </div>
+                <!-- Item -->
+                <div class="flex items-center p-4 bg-white/5 rounded-lg border border-white/5 hover:border-brand-gold/30 transition-colors">
+                    <i class="fas fa-check-circle text-brand-gold text-xl mr-4"></i>
+                    <span class="text-gray-200 font-light">Afirmações de Poder Personalizadas</span>
+                </div>
+                <!-- Item -->
+                <div class="flex items-center p-4 bg-white/5 rounded-lg border border-white/5 hover:border-brand-gold/30 transition-colors">
+                    <i class="fas fa-check-circle text-brand-gold text-xl mr-4"></i>
+                    <span class="text-gray-200 font-light">Ações Práticas para Magnetismo</span>
+                </div>
+                <!-- Item -->
+                <div class="flex items-center p-4 bg-white/5 rounded-lg border border-white/5 hover:border-brand-gold/30 transition-colors">
+                    <i class="fas fa-check-circle text-brand-gold text-xl mr-4"></i>
+                    <span class="text-gray-200 font-light">Guia de Estilo (Imagem & Atitude)</span>
+                </div>
+                <!-- Item -->
+                <div class="flex items-center p-4 bg-white/5 rounded-lg border border-white/5 hover:border-brand-gold/30 transition-colors">
+                    <i class="fas fa-check-circle text-brand-gold text-xl mr-4"></i>
+                    <span class="text-gray-200 font-light">Reset Emocional de 1 Minuto</span>
+                </div>
+                <!-- Item -->
+                <div class="flex items-center p-4 bg-white/5 rounded-lg border border-white/5 hover:border-brand-gold/30 transition-colors">
+                    <i class="fas fa-check-circle text-brand-gold text-xl mr-4"></i>
+                    <span class="text-gray-200 font-light">Leitura dos Sinais da sua Energia</span>
+                </div>
+                <!-- Item -->
+                <div class="flex items-center p-4 bg-white/5 rounded-lg border border-white/5 hover:border-brand-gold/30 transition-colors">
+                    <i class="fas fa-check-circle text-brand-gold text-xl mr-4"></i>
+                    <span class="text-gray-200 font-light font-medium text-brand-gold">Segredo: Como Desbloquear sua Presença</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. DEPOIMENTOS -->
+    <section class="py-24 bg-black">
+        <div class="container mx-auto px-6">
+            <h2 class="text-center font-serif text-3xl text-white mb-16 reveal">Elas ativaram a Aura</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Depoimento 1 -->
+                <div class="glass-dark p-8 rounded-xl relative reveal">
+                    <div class="text-brand-gold mb-4 text-xs tracking-widest">⭐⭐⭐⭐⭐</div>
+                    <p class="text-gray-300 italic font-light mb-6">"Me olhei no espelho e não me reconheci… estava LINDA. Não mudei nada no rosto, mas a energia era outra."</p>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 rounded-full bg-gray-700 mr-3"></div>
+                        <span class="text-sm font-medium text-white">Isabella M.</span>
+                    </div>
+                </div>
+
+                <!-- Depoimento 2 -->
+                <div class="glass-dark p-8 rounded-xl relative reveal" style="transition-delay: 100ms;">
+                    <div class="text-brand-gold mb-4 text-xs tracking-widest">⭐⭐⭐⭐⭐</div>
+                    <p class="text-gray-300 italic font-light mb-6">"Meu namorado disse que eu estava diferente. Mais leve, mais confiante. O ritual de 24h foi transformador."</p>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 rounded-full bg-gray-700 mr-3"></div>
+                        <span class="text-sm font-medium text-white">Camila R.</span>
+                    </div>
+                </div>
+
+                <!-- Depoimento 3 -->
+                <div class="glass-dark p-8 rounded-xl relative reveal" style="transition-delay: 200ms;">
+                    <div class="text-brand-gold mb-4 text-xs tracking-widest">⭐⭐⭐⭐⭐</div>
+                    <p class="text-gray-300 italic font-light mb-6">"Eu precisava disso. Estava me sentindo apagada. A leitura do meu arquétipo explicou tudo. Obrigada, Aura!"</p>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 rounded-full bg-gray-700 mr-3"></div>
+                        <span class="text-sm font-medium text-white">Juliana S.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. OFERTA (CTA FINAL) -->
+    <section id="oferta" class="py-24 relative overflow-hidden flex items-center justify-center min-h-[80vh]">
+        <!-- Background especial para oferta -->
+        <div class="absolute inset-0 bg-gradient-to-br from-brand-black via-brand-dark to-[#1a1500]"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-gold/5 rounded-full blur-[100px] animate-pulse"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center max-w-2xl reveal">
+            <span class="bg-brand-rose/10 text-brand-rose border border-brand-rose/20 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-6 inline-block">
+                Oferta Exclusiva
+            </span>
+            
+            <h2 class="font-serif text-4xl md:text-5xl text-white mb-2">Sua Transformação Começa Hoje</h2>
+            <p class="text-gray-400 text-lg mb-8 font-light">A versão mais atraente de você está a 3 perguntas de distância.</p>
+
+            <!-- Card de Preço -->
+            <div class="bg-white/5 backdrop-blur-md border border-brand-gold/30 rounded-3xl p-10 mb-8 inline-block w-full max-w-md shadow-[0_0_40px_rgba(212,175,55,0.1)]">
+                <p class="text-gray-400 line-through text-lg mb-2">De R$ 59,90</p>
+                <div class="flex items-center justify-center gap-2 mb-4">
+                    <span class="text-xl text-white">por apenas</span>
+                    <span class="text-5xl md:text-6xl font-serif text-brand-gold font-bold">R$ 18,90</span>
+                </div>
+                <div class="space-y-2 mb-8 text-sm text-gray-300">
+                    <p class="flex justify-center items-center gap-2"><i class="fas fa-bolt text-brand-gold"></i> Relatório entregue na hora</p>
+                    <p class="flex justify-center items-center gap-2"><i class="fas fa-clock text-brand-gold"></i> Promoção válida hoje</p>
+                </div>
+
+                <button class="w-full btn-primary py-5 rounded-xl text-base uppercase tracking-widest shadow-xl hover:scale-105 transition-transform duration-300">
+                    Quero ativar minha Aura
+                </button>
+            </div>
+
+            <p class="text-xs text-gray-500 mt-4">Compra 100% Segura • Acesso Imediato • Garantia de Satisfação</p>
+        </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer class="bg-black py-12 border-t border-white/5">
+        <div class="container mx-auto px-6 text-center">
+            <h4 class="font-serif text-xl font-bold tracking-[0.2em] text-white uppercase mb-6">
+                Aura <span class="text-brand-gold">Feminina™</span>
+            </h4>
+            <div class="flex justify-center gap-6 mb-8 text-gray-500 text-sm">
+                <a href="#" class="hover:text-brand-gold transition-colors">Termos de Uso</a>
+                <a href="#" class="hover:text-brand-gold transition-colors">Privacidade</a>
+                <a href="#" class="hover:text-brand-gold transition-colors">Contato</a>
+            </div>
+            <p class="text-[10px] text-gray-600 uppercase tracking-widest">© 2024 Aura Feminina. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Script para Animações de Scroll -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 100;
+
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', revealOnScroll);
+            // Trigger once on load
+            revealOnScroll();
+        });
+    </script>
+</body>
+</html>
